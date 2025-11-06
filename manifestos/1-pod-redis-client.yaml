@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: redis-debug
+  namespace: default  # ajuste conforme necessário
+spec:
+  containers:
+  - name: redis-cli
+    image: redis:7-alpine
+    command: ["sleep", "3600"]
+    env:
+    - name: REDIS_HOST
+      value: "seu-elasticache-endpoint.cache.amazonaws.com"
+    - name: REDIS_PORT
+      value: "6379"
+    - name: REDIS_PASSWORD
+      value: "sua-senha-aqui"  # ou use um Secret
+    # Se estiver usando Secret:
+    # - name: REDIS_PASSWORD
+    #   valueFrom:
+    #     secretKeyRef:
+    #       name: redis-credentials
+    #       key: password
+  restartPolicy: Never
